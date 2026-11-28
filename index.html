@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreeWinegred — мебельный фриланс</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f8fa;color:#172033}
+header{background:#fff;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold;color:#176b54}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+button{border:none;padding:12px 20px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600}
+.primary{background:#176b54;color:white}
+.secondary{background:#e8f3ef;color:#176b54}
+nav button{background:transparent}
+.hero{padding:80px 7%;background:linear-gradient(135deg,#e4f4ed,#f8f8f8)}
+.hero h1{font-size:48px;max-width:750px;margin-bottom:20px}
+.hero p{font-size:19px;color:#555;max-width:650px;line-height:1.6}
+.hero-buttons{display:flex;gap:15px;margin-top:30px;flex-wrap:wrap}
+.container{padding:50px 7%}
+h2{font-size:30px;margin-bottom:25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:white;border:1px solid #eee;border-radius:16px;padding:24px;box-shadow:0 4px 15px #00000005}
+.card h3{margin-bottom:12px}
+.card p{color:#666;line-height:1.5;margin-bottom:15px}
+.tag{display:inline-block;background:#e8f3ef;color:#176b54;padding:6px 10px;border-radius:8px;margin-bottom:12px;font-size:13px}
+footer{padding:30px 7%;background:#172033;color:#fff;text-align:center;margin-top:40px}
+input,textarea,select{width:100%;padding:14px;margin:10px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+textarea{min-height:120px}
+.form-box{max-width:600px;margin:auto;background:white;padding:30px;border-radius:18px}
+.hidden{display:none!important}
+.back{margin-bottom:20px}
+.notice{padding:15px;background:#e8f3ef;border-radius:10px;margin:15px 0;color:#176b54}
+@media(max-width:700px){.hero h1{font-size:34px}header{padding:15px}nav{gap:5px}.container{padding:35px 5%}.hero{padding:55px 5%}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">FreeWinegred</div>
+<nav>
+<button onclick="showPage('home')">Главная</button>
+<button onclick="showPage('jobs')">Найти работу</button>
+<button onclick="showPage('request')">Найти специалиста</button>
+<button onclick="showPage('login')">Войти</button>
+<button class="primary" onclick="showPage('register')">Регистрация</button>
+</nav>
+</header>
+
+<main id="home">
+<section class="hero">
+<h1>Мебельные проекты. Люди. Возможности.</h1>
+<p>Платформа, где мебельные мастера находят заказы, а клиенты — специалистов для воплощения своих идей.</p>
+<div class="hero-buttons">
+<button class="primary" onclick="showPage('jobs')">Найти работу</button>
+<button class="secondary" onclick="showPage('request')">Найти специалиста</button>
+</div>
+</section>
+
+<section class="container">
+<h2>Как это работает?</h2>
+<div class="cards">
+<div class="card">
+<h3>🛠 Для мастеров</h3>
+<p>Ищите заказы на изготовление мебели, монтаж, ремонт и дизайн.</p>
+<button class="primary" onclick="showPage('jobs')">Смотреть заказы</button>
+</div>
+<div class="card">
+<h3>🏠 Для клиентов</h3>
+<p>Создайте заявку и найдите мастера для своей задачи.</p>
+<button class="primary" onclick="showPage('request')">Создать заявку</button>
+</div>
+<div class="card">
+<h3>🤝 Сотрудничество</h3>
+<p>Общайтесь, находите партнёров и развивайте свои проекты.</p>
+<button class="secondary" onclick="showPage('register')">Присоединиться</button>
+</div>
+</div>
+</section>
+</main>
+
+<section id="jobs" class="container hidden">
+<button class="secondary back" onclick="showPage('home')">← На главную</button>
+<h2>Биржа заказов</h2>
+<p style="margin-bottom:25px;color:#666">Заказы для мебельщиков, дизайнеров и мастеров.</p>
+<div class="cards" id="jobCards">
+<div class="card">
+<span class="tag">Изготовление</span>
+<h3>Изготовить кухню на заказ</h3>
+<p>Нужно изготовить кухню по индивидуальным размерам. Требуется опыт работы.</p>
+<strong>65 000 ₽</strong><br><br>
+<button class="primary" onclick="applyJob('Изготовить кухню на заказ')">Откликнуться</button>
+</div>
+<div class="card">
+<span class="tag">Монтаж</span>
+<h3>Сборка шкафа</h3>
+<p>Сборка встроенного шкафа в квартире.</p>
+<strong>12 000 ₽</strong><br><br>
+<button class="primary" onclick="applyJob('Сборка шкафа')">Откликнуться</button>
+</div>
+<div class="card">
+<span class="tag">Дизайн</span>
+<h3>Проект мебельной комнаты</h3>
+<p>Создание проекта и визуализации мебели для комнаты.</p>
+<strong>20 000 ₽</strong><br><br>
+<button class="primary" onclick="applyJob('Проект мебельной комнаты')">Откликнуться</button>
+</div>
+</div>
+</section>
+
+<section id="request" class="container hidden">
+<button class="secondary back" onclick="showPage('home')">← На главную</button>
+<div class="form-box">
+<h2>Создать заявку</h2>
+<p>Опишите задачу, чтобы найти подходящего специалиста.</p>
+<form onsubmit="createRequest(event)">
+<input id="requestTitle" placeholder="Название заказа" required>
+<select id="requestCategory" required>
+<option value="">Выберите категорию</option>
+<option>Изготовление мебели</option>
+<option>Ремонт мебели</option>
+<option>Сборка мебели</option>
+<option>Дизайн</option>
+<option>Реставрация</option>
+<option>Другое</option>
+</select>
+<textarea id="requestDescription" placeholder="Подробное описание заказа" required></textarea>
+<input id="requestPrice" placeholder="Ваш бюджет (руб.)" type="number">
+<input id="requestContact" placeholder="Контакт (телефон или Email)" required>
+<button class="primary" style="width:100%">Опубликовать заявку</button>
+</form>
+<div id="requestResult"></div>
+</div>
+</section>
+
+<section id="login" class="container hidden">
+<button class="secondary back" onclick="showPage('home')">← На главную</button>
+<div class="form-box">
+<h2>Вход</h2>
+<form onsubmit="loginUser(event)">
+<input id="loginEmail" type="email" placeholder="Email" required>
+<input id="loginPassword" type="password" placeholder="Пароль" required>
+<button class="primary" style="width:100%">Войти</button>
+</form>
+<p style="margin-top:20px">Нет аккаунта? <a href="#" onclick="showPage('register')">Регистрация</a></p>
+<div id="loginResult"></div>
+</div>
+</section>
+
+<section id="register" class="container hidden">
+<button class="secondary back" onclick="showPage('home')">← На главную</button>
+<div class="form-box">
+<h2>Регистрация</h2>
+<form onsubmit="registerUser(event)">
+<input id="regName" placeholder="Ваше имя" required>
+<input id="regEmail" type="email" placeholder="Email" required>
+<input id="regPassword" type="password" placeholder="Пароль" minlength="6" required>
+<select id="regRole" required>
+<option value="">Кто вы?</option>
+<option>Мастер</option>
+<option>Заказчик</option>
+<option>Дизайнер</option>
+</select>
+<button class="primary" style="width:100%">Создать аккаунт</button>
+</form>
+<div id="registerResult"></div>
+</div>
+</section>
+
+<section id="profile" class="container hidden">
+<button class="secondary back" onclick="showPage('home')">← На главную</button>
+<div class="form-box">
+<h2>Мой профиль</h2>
+<div id="profileInfo"></div>
+<button class="primary" onclick="logoutUser()">Выйти</button>
+</div>
+</section>
+
+<section id="response" class="container hidden">
+<button class="secondary back" onclick="showPage('jobs')">← К заказам</button>
+<div class="form-box">
+<h2>Отклик на заказ</h2>
+<p id="responseJob"></p>
+<form onsubmit="submitApplication(event)">
+<input id="responseName" placeholder="Ваше имя" required>
+<input id="responseContact" placeholder="Контакт" required>
+<textarea id="responseText" placeholder="Предложение заказчику"></textarea>
+<button class="primary" style="width:100%">Отправить отклик</button>
+</form>
+<div id="responseResult"></div>
+</div>
+</section>
+
+<footer>
+<p>FreeWinegred © 2026 — мебельная биржа</p>
+<p style="margin-top:10px">Объединяем мастеров и клиентов</p>
+</footer>
+
+<script>
+let currentJob = "";
+
+function showPage(page){
+document.querySelectorAll('main,section.container').forEach(el=>el.classList.add('hidden'));
+const target=document.getElementById(page);
+if(target) target.classList.remove('hidden');
+window.scrollTo(0,0);
+if(page==='profile')loadProfile();
+}
+
+function registerUser(e){
+e.preventDefault();
+const user={
+name:document.getElementById('regName').value,
+email:document.getElementById('regEmail').value,
+password:document.getElementById('regPassword').value,
+role:document.getElementById('regRole').value
+};
+if(localStorage.getItem('user_'+user.email)){
+document.getElementById('registerResult').innerHTML='<div class="notice">Этот аккаунт уже зарегистрирован.</div>';
+return;
+}
+localStorage.setItem('user_'+user.email,JSON.stringify(user));
+localStorage.setItem('currentUser',user.email);
+showPage('profile');
+}
+
+function loginUser(e){
+e.preventDefault();
+const email=document.getElementById('loginEmail').value;
+const password=document.getElementById('loginPassword').value;
+const user=JSON.parse(localStorage.getItem('user_'+email)||'null');
+if(!user||user.password!==password){
+document.getElementById('loginResult').innerHTML='<div class="notice">Неверный email или пароль.</div>';
+return;
+}
+localStorage.setItem('currentUser',email);
+showPage('profile');
+}
+
+function loadProfile(){
+const email=localStorage.getItem('currentUser');
+if(!email){
+showPage('login');
+return;
+}
+const user=JSON.parse(localStorage.getItem('user_'+email)||'null');
+if(!user){
+showPage('login');
+return;
+}
+document.getElementById('profileInfo').innerHTML=
+'<div class="notice"><b>Имя:</b> '+user.name+
+'<br><b>Email:</b> '+user.email+
+'<br><b>Роль:</b> '+user.role+'</div>';
+}
+
+function logoutUser(){
+localStorage.removeItem('currentUser');
+showPage('home');
+}
+
+function createRequest(e){
+e.preventDefault();
+const request={
+title:document.getElementById('requestTitle').value,
+category:document.getElementById('requestCategory').value,
+description:document.getElementById('requestDescription').value,
+price:document.getElementById('requestPrice').value,
+contact:document.getElementById('requestContact').value
+};
+let requests=JSON.parse(localStorage.getItem('requests')||'[]');
+requests.push(request);
+localStorage.setItem('requests',JSON.stringify(requests));
+document.getElementById('requestResult').innerHTML='<div class="notice">Заявка сохранена в этом браузере!</div>';
+e.target.reset();
+}
+
+function applyJob(job){
+currentJob=job;
+document.getElementById('responseJob').innerText='Заказ: '+job;
+showPage('response');
+}
+
+function submitApplication(e){
+e.preventDefault();
+const application={
+job:currentJob,
+name:document.getElementById('responseName').value,
+contact:document.getElementById('responseContact').value,
+text:document.getElementById('responseText').value
+};
+let apps=JSON.parse(localStorage.getItem('applications')||'[]');
+apps.push(application);
+localStorage.setItem('applications',JSON.stringify(apps));
+document.getElementById('responseResult').innerHTML='<div class="notice">Отклик сохранён!</div>';
+e.target.reset();
+}
+</script>
+</body>
+</html>
