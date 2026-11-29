@@ -1,0 +1,11 @@
+FreeWinegred — email one-time-code sign-in + Google + profiles + animated snow
+
+1) Create a project at https://supabase.com
+2) Project Settings -> API: copy Project URL and Publishable key. In supabase-config.js replace placeholders. Never use a secret/service-role key in the browser.
+3) Authentication -> Providers: enable Email. In Authentication -> URL Configuration set Site URL to your deployed GitHub Pages URL and add that URL as a redirect URL. For email code rather than magic-link, update the email template to include {{ .Token }} (the six-digit code), not only {{ .ConfirmationURL }}.
+4) SQL Editor: run SUPABASE_SQL.sql.
+5) Storage: create bucket avatars and set Public bucket ON.
+6) For Google login, enable Google provider in Authentication -> Providers and configure Google OAuth client ID/secret in Supabase; configure Google redirect URI as the Supabase callback shown in provider settings. Add the site URL to Supabase redirect allowlist.
+7) Upload all files from this folder to the root of your GitHub repository and commit. Names must be preserved.
+
+The email OTP form sends a code, shows the code-entry form, verifies it, creates/updates a profile and redirects to profile.html. This is email-based OTP verification (not a separate authenticator-app MFA enrollment). Google sign-in requires provider setup.
