@@ -1,1 +1,0 @@
-FreeWinegred prototype. Pages: index.html, orders.html, create.html, auth.html. Google OAuth, real registration, backend database are not configured. Deploy folder on Netlify Drop.
